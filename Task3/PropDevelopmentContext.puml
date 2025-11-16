@@ -1,0 +1,14 @@
+@startuml C4_Context_PropDevelopment
+!include samples/C4.puml
+!include samples/C4_Context.puml
+!include samples/C4_Component.puml
+
+title "Архитектура приложения "PropDevelopment""
+
+Person(user, "Пользователь", "Жильцы, Собственник")
+Container(mobile_app, "Умный дом", "Kotlin, PostgreSQL", "Управление умным домом")
+System_Ext(partner, "Партнерская система умного дома")
+
+Rel_D(user,  mobile_app, "Используя", "HTTPS")
+Rel_R(mobile_app, partner, "Используя", "HTTPS")
+@enduml
